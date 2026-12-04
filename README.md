@@ -5,7 +5,7 @@ Cisco networking projects from my university degree, built and tested in Cisco P
 | # | Project | What it covers | Devices |
 | --- | --- | --- | --- |
 | 01 | [Multi-country WAN with OSPF and IPv6](01-multi-country-wan-ospf-ipv6/) (IT6003) | VLSM addressing, dual-stack IPv4/IPv6, OSPFv2 and OSPFv3, DHCP and DHCPv6, DNS, FTP, HTTP and email services | 12 routers, 8 switches |
-| 02 | [Gulf United Bank enterprise network](02-enterprise-bank-network/) | Department VLANs, VTP, PVST+ load balancing, EtherChannel, router-on-a-stick, HSRP, OSPF, PPP with CHAP, PPPoE, static NAT and PAT, ACLs, port security, Wi-Fi | 13 routers, 19 switches |
+| 02 | [Gulf United Bank enterprise network](02-enterprise-bank-network/) (IT7003) | Department VLANs, VTP, PVST+ load balancing, EtherChannel, router-on-a-stick, HSRP, OSPF, PPP with CHAP, PPPoE, static NAT and PAT, ACLs, port security, Wi-Fi | 13 routers, 19 switches |
 | 03 | [Defence in Depth](03-defence-in-depth/) (IT8505) | ASA firewalls with DMZ and object NAT, IPsec site-to-site VPNs, IOS IPS, AAA with TACACS+, Syslog, NTP, DHCP snooping, Dynamic ARP Inspection, BPDU guard | 16 routers, 8 ASA firewalls, 26 switches |
 
 The [networking concepts guide](concepts/networking-concepts.md) explains every concept used across the three projects, with its purpose and a simple example.

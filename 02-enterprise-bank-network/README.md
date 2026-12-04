@@ -1,4 +1,4 @@
-# Networking 2: Gulf United Bank enterprise network
+# Networking 2 (IT7003): Gulf United Bank enterprise network
 
 ## Overview
 

@@ -1,6 +1,6 @@
 # Networking concepts guide
 
-Every concept used across the three university projects (Networking 1, Networking 2 and Defence in Depth), each with what it is, why it is used, and a simple example. The column "Used in" says which project configures it: N1 = Networking 1 (IT6003), N2 = Networking 2 (Gulf United Bank), DiD = Defence in Depth (IT8505).
+Every concept used across the three university projects (Networking 1, Networking 2 and Defence in Depth), each with what it is, why it is used, and a simple example. The column "Used in" says which project configures it: N1 = Networking 1 (IT6003), N2 = Networking 2 (IT7003, Gulf United Bank), DiD = Defence in Depth (IT8505).
 
 ## 1. Addressing
 
