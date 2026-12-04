@@ -1,0 +1,121 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Riyadh_Router
+!
+!
+!
+enable secret 5 <redacted>
+!
+!
+ip dhcp excluded-address 140.140.0.10
+!
+ip dhcp pool Riyadh
+ network 140.140.0.0 255.255.255.0
+ default-router 140.140.0.1
+ dns-server 140.140.0.10
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+ipv6 dhcp pool Riyadh
+ address prefix 2001:DB8:85A3:1100::/64 lifetime 172800 86400
+ dns-server 2001:DB8:85A3:1100::10
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524TS8K-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 140.140.0.1 255.255.255.0
+ duplex auto
+ speed auto
+ ipv6 address 2001:DB8:85A3:1100::1/64
+ ipv6 ospf 1 area 1
+ ipv6 dhcp server Riyadh
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/1/0
+ ip address 140.140.4.50 255.255.255.252
+ ipv6 address 2001:DB8:85A3:500::2/64
+ ipv6 ospf 1 area 1
+!
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 140.140.0.0 0.0.255.255 area 1
+!
+ipv6 router ospf 1
+ router-id 2.2.2.1
+ log-adjacency-changes
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+no cdp run
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ password <redacted>
+ login
+line vty 5 15
+ password <redacted>
+ login
+!
+!
+!
+end
