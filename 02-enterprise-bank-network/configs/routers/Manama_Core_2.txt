@@ -1,0 +1,218 @@
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname Manama_C2
+!
+!
+!
+enable secret 5 <redacted>
+!
+!
+!
+!
+!
+!
+ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO2911/K9 sn FTX1524H70Y-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+no ip domain-lookup
+ip domain-name gub.com
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.168.12.22 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1.10
+ encapsulation dot1Q 10
+ ip address 192.168.11.67 255.255.255.192
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 10 ip 192.168.11.65
+!
+interface GigabitEthernet0/1.20
+ encapsulation dot1Q 20
+ ip address 192.168.10.195 255.255.255.192
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 20 ip 192.168.10.193
+!
+interface GigabitEthernet0/1.30
+ encapsulation dot1Q 30
+ ip address 192.168.10.131 255.255.255.192
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 30 ip 192.168.10.129
+!
+interface GigabitEthernet0/1.40
+ encapsulation dot1Q 40
+ ip address 192.168.11.131 255.255.255.224
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 40 ip 192.168.11.129
+!
+interface GigabitEthernet0/1.50
+ encapsulation dot1Q 50
+ ip address 192.168.10.3 255.255.255.128
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 50 ip 192.168.10.1
+!
+interface GigabitEthernet0/1.60
+ encapsulation dot1Q 60
+ ip address 192.168.11.3 255.255.255.192
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 60 ip 192.168.11.1
+!
+interface GigabitEthernet0/1.70
+ encapsulation dot1Q 70
+ ip address 192.168.11.195 255.255.255.224
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 70 ip 192.168.11.193
+!
+interface GigabitEthernet0/1.80
+ encapsulation dot1Q 80
+ ip address 192.168.11.163 255.255.255.224
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 80 ip 192.168.11.161
+!
+interface GigabitEthernet0/1.99
+ encapsulation dot1Q 99 native
+ ip address 192.168.11.227 255.255.255.224
+ ip access-group ALLOW_IT_SSH in
+ standby version 2
+ standby 99 ip 192.168.11.225
+!
+interface GigabitEthernet0/2
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/2/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/2/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/3/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/3/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 192.168.10.0 0.0.0.127 area 0
+ network 192.168.12.20 0.0.0.3 area 0
+ network 192.168.10.128 0.0.0.63 area 0
+ network 192.168.10.192 0.0.0.63 area 0
+ network 192.168.11.0 0.0.0.63 area 0
+ network 192.168.11.64 0.0.0.63 area 0
+ network 192.168.11.128 0.0.0.31 area 0
+ network 192.168.11.160 0.0.0.31 area 0
+ network 192.168.11.192 0.0.0.31 area 0
+ network 192.168.11.224 0.0.0.31 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended ALLOW_IT_SSH
+ permit tcp 192.168.11.0 0.0.0.63 any eq 22
+ permit tcp 192.168.20.192 0.0.0.31 any eq 22
+ permit tcp 192.168.31.0 0.0.0.31 any eq 22
+ deny tcp any any eq 22
+ permit ip any any
+!
+no cdp run
+!
+banner motd @This is Manama Core Router 2@
+!
+!
+!
+!
+line con 0
+ password 7 <redacted>
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password 7 <redacted>
+ login
+ transport input ssh
+line vty 5 15
+ password 7 <redacted>
+ login
+ transport input ssh
+!
+!
+!
+end
