@@ -1,0 +1,11 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Packet Tracer backups and temp files
+*.pkt.bak
+*.pka.bak
+~$*
