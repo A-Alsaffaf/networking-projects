@@ -25,5 +25,5 @@ concepts/
 ## Notes
 
 - Passwords, secrets and pre-shared keys in `configs/` and in the write-ups are replaced with `<redacted>`. The `.pkt` files are the original lab files.
-- All addresses are lab addresses (private ranges and documentation ranges such as 203.0.113.0/24); none belong to a real network.
+- All addresses exist only inside Packet Tracer. Some projects use public-looking ranges (140.140.0.0/16, 193.200.35.0/24, 203.0.114.0/24) because the course brief specified them; they do not refer to any real network. The rest are private ranges or the 203.0.113.0/24 documentation range.
 - Each write-up ends with a "Gaps, improvements and what is guessed" section listing weak spots in the original design and anything that is my interpretation rather than stated in the project report.
